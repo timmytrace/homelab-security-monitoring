@@ -118,6 +118,12 @@ A credential rotation created a mismatch between Docker services and the OpenSea
 
 [Open the break-fix case](break-fix/indexer-authentication-failure/README.md)
 
+### Wazuh Agents Disconnected After Manager IP Change
+
+Both Linux and Windows agents disconnected after the Wazuh manager host moved from Ethernet to Wi-Fi and received a different LAN address. The case documents how I separated container health from network reachability, identified stale agent manager addresses, restored both agents, and defined a stable-IP prevention strategy.
+
+[Open the break-fix case](break-fix/wazuh-agents-disconnected-after-ip-change/README.md)
+
 ## Microsoft 365 monitoring
 
 The integration uses a dedicated Entra application registration with the Office 365 Management APIs `ActivityFeed.Read` application permission.
