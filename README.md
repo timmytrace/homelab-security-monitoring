@@ -104,6 +104,17 @@ A repeatable SOC investigation template for analyzing real Microsoft 365 alerts 
 [Open Lab 04](labs/04-office365-investigation/README.md)
 
 
+### Microsoft Sentinel — Azure Activity and KQL Labs
+
+Deployed a Microsoft Sentinel-enabled Log Analytics workspace in an authorized Azure for Students environment, configured Azure Activity export using Azure Policy and diagnostic settings, verified `AzureActivity` ingestion, and practiced KQL investigations including event correlation with `CorrelationId`.
+
+- [Lab 01 — Microsoft Sentinel Deployment](microsoft-sentinel/lab-01-sentinel-deployment/README.md)
+- [Lab 02 — Azure Activity Integration and KQL](microsoft-sentinel/lab-02-azure-activity-and-kql/README.md)
+- [KQL query reference](microsoft-sentinel/queries/azure-activity.kql)
+- [Microsoft Sentinel learning track](microsoft-sentinel/README.md)
+
+**Scope:** Azure cloud exercises are separate from the Wazuh deployment; a Sentinel alert rule and incident investigation are planned, not yet completed. Screenshots require sanitization before public upload.
+
 ### Networking Portfolio — Cisco Packet Tracer
 
 A structured networking track covering Ethernet switching, ARP, ICMP, routing, VLANs, ACLs, NAT/PAT, OSPF, switch security, and a secure small-business network capstone.
@@ -149,7 +160,7 @@ The integration was validated by confirming:
 
 ## Detection and investigation focus
 
-The current learning path is intentionally focused on becoming grounded in Wazuh before adding another SIEM platform.
+The Wazuh monitoring track continues alongside a separate Microsoft Sentinel Azure Activity and KQL learning track.
 
 Planned exercises include:
 
@@ -220,7 +231,7 @@ Examples include:
 
 ## Current learning roadmap
 
-The immediate priority is Wazuh depth rather than adding more infrastructure:
+The priorities are deepening Wazuh investigations and continuing the separate, cost-conscious Sentinel detection-engineering track:
 
 1. investigate real alerts,
 2. build custom detections,
