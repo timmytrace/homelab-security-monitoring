@@ -1,0 +1,76 @@
+// Microsoft Sentinel Lab 02 — Azure Activity KQL learning reference
+// Workspace: law-soc-homelab
+// Run queries ONE AT A TIME in Log Analytics Logs.
+// Check the portal time picker; historical lab data was from 2026-12-30 UTC.
+// Results vary with ingestion, retention, filters and permissions.
+
+// 01. Raw records
+AzureActivity
+| take 10
+
+// 02. Choose columns
+AzureActivity
+| project TimeGenerated, OperationNameValue, ActivityStatusValue
+| take 10
+
+// 03. Filter by exact status
+AzureActivity
+| where ActivityStatusValue == "Start"
+| project TimeGenerated, OperationNameValue, ActivityStatusValue
+
+// 04. Order by timestamp, newest first
+AzureActivity
+| project TimeGenerated, OperationNameValue, ActivityStatusValue
+| order by TimeGenerated desc
+
+// 05. Count all rows in selected time range
+AzureActivity
+| count
+
+// 06. Group counts by status
+AzureActivity
+| summarize TotalEvents = count() by ActivityStatusValue
+
+// 07. Group counts by operation
+AzureActivity
+| summarize TotalEvents = count() by OperationNameValue
+
+// 08. Filter BEFORE grouping; exclude successes
+AzureActivity
+| where ActivityStatusValue != "Success"
+| summarize TotalEvents = count() by ActivityStatusValue
+
+// 09. Last seven days
+AzureActivity
+| where TimeGenerated >= ago(7d)
+| project TimeGenerated, OperationNameValue, ActivityStatusValue
+
+// 10. Recent successful operations, most common first
+AzureActivity
+| where TimeGenerated >= ago(7d)
+| where ActivityStatusValue == "Success"
+| summarize TotalEvents = count() by OperationNameValue
+| order by TotalEvents desc
+
+// 11. Correlate Start and Success by CorrelationId
+// Note: one-to-many results can occur; they are NOT inherently separate actions.
+AzureActivity
+| where ActivityStatusValue == "Start"
+| join kind=inner (
+    AzureActivity
+    | where ActivityStatusValue == "Success"
+) on CorrelationId
+
+// 12. Readable investigation output with aliases
+AzureActivity
+| where ActivityStatusValue == "Start"
+| join kind=inner (
+    AzureActivity
+    | where ActivityStatusValue == "Success"
+) on CorrelationId
+| project TimeGenerated,
+    StartedOperation = OperationNameValue,
+    StartedStatus = ActivityStatusValue,
+    SuccessfulOperation = OperationNameValue1,
+    SuccessfulStatus = ActivityStatusValue1,
+    CorrelationId
