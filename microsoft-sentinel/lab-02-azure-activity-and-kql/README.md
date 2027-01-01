@@ -99,7 +99,19 @@ This demonstrates a **one-to-many join**, not three independent starting events.
 
 ## 6. Evidence and next steps
 
-Screenshot names discussed during the exercise include `lab02-05-diagnostic-settings-verified.png`, `lab02-06-kql-ingestion-verification.png`, `lab02-08-kql-where-filter.png`, and `lab02-kql-correlation-verified.png`. **These filenames are a proposed evidence checklist, not proof that screenshots have been uploaded.**
+The original screenshots were located in the user's ChatGPT File Library and a **redacted seven-image evidence pack was prepared**. The images are **not yet committed** to GitHub. Upload the extracted PNG files to [`screenshots/`](screenshots/) on this branch after visually checking them:
+
+| Screenshot | Evidence |
+| --- | --- |
+| `lab02-01-diagnostic-settings.png` | Subscription-to-Log-Analytics diagnostic export |
+| `lab02-02-ingestion-four-events.png` | AzureActivity sample showing ingested events |
+| `lab02-03-sorting-events.png` | Project and time sorting |
+| `lab02-04-correlation-initial.png` | Initial join/correlation results |
+| `lab02-05-correlation-three-rows.png` | Three-row correlated workflow |
+| `lab02-06-time-picker-no-results.png` | Empty results with a restrictive time range |
+| `lab02-07-policy-assignment.png` | Azure Policy assignment configuration |
+
+These file references are **not embedded** until the images actually exist in the repository.
 
 Before committing screenshots to a public repository, redact:
 - Azure account or school email, tenant ID, subscription ID and sensitive portal URL parameters.
